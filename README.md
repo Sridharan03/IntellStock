@@ -17,6 +17,17 @@ It combines inventory analytics, machine learning, and an AI-powered assistant t
 - Recommend optimal stock replenishment and purchasing decisions.
 - Provide intelligent warehouse insights through an AI Copilot.
 
+The warehouse manager needs to know:
+1. Which products are running out of stock?
+2. Which products are overstocked?
+3. How much stock will be required next month?
+4. Will demand increase during Diwali or Pongal?
+5. When should the company place purchase orders?
+6. Which products should be replenished first?
+
+IntellStock goes further by using predictive analytics, machine learning and AI-assisted decision support to help warehouse managers make better decisions.
+
+
 ---
 
 ## ✨ Key Features
