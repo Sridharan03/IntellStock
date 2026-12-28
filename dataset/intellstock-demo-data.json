@@ -1,0 +1,2576 @@
+{
+  "metadata": {
+    "application": "IntellStock",
+    "format": "JSON table export",
+    "exported_at": "2026-08-28T12:21:08+00:00"
+  },
+  "tables": {
+    "assets": [
+      {
+        "asset_id": "A-FL102",
+        "asset_name": "Forklift #FL-102",
+        "asset_type": "Forklift",
+        "warehouse_id": "WH-A",
+        "location": "Zone D",
+        "purchase_date": "2023-04-12",
+        "value": 840000.0,
+        "status": "ACTIVE",
+        "maintenance_date": "2026-08-12",
+        "next_maintenance_date": "2026-09-12"
+      },
+      {
+        "asset_id": "A-FL103",
+        "asset_name": "Forklift #FL-103",
+        "asset_type": "Forklift",
+        "warehouse_id": "WH-C",
+        "location": "Dock 2",
+        "purchase_date": "2022-11-03",
+        "value": 790000.0,
+        "status": "MAINTENANCE",
+        "maintenance_date": "2026-08-20",
+        "next_maintenance_date": "2026-08-30"
+      },
+      {
+        "asset_id": "A-PL88",
+        "asset_name": "Pallet Jack #88",
+        "asset_type": "Pallet Jack",
+        "warehouse_id": "WH-A",
+        "location": "Zone A",
+        "purchase_date": "2024-01-18",
+        "value": 42000.0,
+        "status": "ACTIVE",
+        "maintenance_date": "2026-07-01",
+        "next_maintenance_date": "2026-10-01"
+      },
+      {
+        "asset_id": "A-SC12",
+        "asset_name": "Handheld Scanner Set",
+        "asset_type": "Barcode scanner",
+        "warehouse_id": "WH-B",
+        "location": "Pick floor",
+        "purchase_date": "2025-02-09",
+        "value": 186000.0,
+        "status": "ACTIVE",
+        "maintenance_date": "2026-06-15",
+        "next_maintenance_date": "2026-09-15"
+      },
+      {
+        "asset_id": "A-CV01",
+        "asset_name": "Conveyor Line 1",
+        "asset_type": "Conveyor",
+        "warehouse_id": "WH-C",
+        "location": "Zone A",
+        "purchase_date": "2021-08-22",
+        "value": 2100000.0,
+        "status": "ACTIVE",
+        "maintenance_date": "2026-05-11",
+        "next_maintenance_date": "2026-11-11"
+      },
+      {
+        "asset_id": "A-RK44",
+        "asset_name": "Selective Racking Block",
+        "asset_type": "Storage racks",
+        "warehouse_id": "WH-A",
+        "location": "Zone C",
+        "purchase_date": "2020-03-14",
+        "value": 560000.0,
+        "status": "ACTIVE",
+        "maintenance_date": "2026-04-02",
+        "next_maintenance_date": "2027-04-02"
+      },
+      {
+        "asset_id": "A-PC09",
+        "asset_name": "WMS Workstation 09",
+        "asset_type": "Computer",
+        "warehouse_id": "WH-D",
+        "location": "Office",
+        "purchase_date": "2024-09-01",
+        "value": 72000.0,
+        "status": "DAMAGED",
+        "maintenance_date": "2026-08-01",
+        "next_maintenance_date": "2026-09-01"
+      },
+      {
+        "asset_id": "A-HH21",
+        "asset_name": "Handheld Device HH-21",
+        "asset_type": "Handheld",
+        "warehouse_id": "WH-B",
+        "location": "Zone B",
+        "purchase_date": "2025-06-20",
+        "value": 38000.0,
+        "status": "RETIRED",
+        "maintenance_date": "2026-01-10",
+        "next_maintenance_date": null
+      }
+    ],
+    "audit_logs": [
+      {
+        "audit_id": "AUD-1",
+        "user_id": "U-001",
+        "action": "LOGIN",
+        "entity_type": "session",
+        "entity_id": "S-1",
+        "old_value": null,
+        "new_value": "success",
+        "timestamp": "2026-08-28T10:42:00"
+      },
+      {
+        "audit_id": "AUD-2",
+        "user_id": "U-004",
+        "action": "STOCK_IN",
+        "entity_type": "inventory",
+        "entity_id": "P-KBD",
+        "old_value": "310",
+        "new_value": "810",
+        "timestamp": "2026-08-28T09:42:00"
+      },
+      {
+        "audit_id": "AUD-3",
+        "user_id": "U-001",
+        "action": "UPDATE_INVENTORY",
+        "entity_type": "product",
+        "entity_id": "LED-102",
+        "old_value": "1200",
+        "new_value": "1200",
+        "timestamp": "2026-08-28T07:42:00"
+      },
+      {
+        "audit_id": "AUD-598d0597",
+        "user_id": "U-001",
+        "action": "STOCK_IN",
+        "entity_type": "inventory",
+        "entity_id": "P-LED",
+        "old_value": "80",
+        "new_value": "180",
+        "timestamp": "2026-08-28T12:34:18"
+      },
+      {
+        "audit_id": "AUD-cd4e4455",
+        "user_id": "U-001",
+        "action": "TRANSFER",
+        "entity_type": "inventory",
+        "entity_id": "P-LED",
+        "old_value": "1200",
+        "new_value": "1100",
+        "timestamp": "2026-08-28T12:34:23"
+      },
+      {
+        "audit_id": "AUD-123614",
+        "user_id": "U-001",
+        "action": "CREATE_PURCHASE_REQUEST",
+        "entity_type": "purchase_order",
+        "entity_id": "PR-2026-123614",
+        "old_value": null,
+        "new_value": "PR-2026-123614",
+        "timestamp": "2026-08-28T12:36:14"
+      },
+      {
+        "audit_id": "AUD-291b0b11d5",
+        "user_id": "U-002",
+        "action": "CREATE_PRODUCT",
+        "entity_type": "product",
+        "entity_id": "P-ED3066376A",
+        "old_value": null,
+        "new_value": "HTTP Trace Product",
+        "timestamp": "2026-08-28T13:52:34"
+      },
+      {
+        "audit_id": "AUD-33e9ff1b52",
+        "user_id": "U-002",
+        "action": "DELETE_PRODUCT",
+        "entity_type": "product",
+        "entity_id": "P-ED3066376A",
+        "old_value": "HTTP Trace Product",
+        "new_value": null,
+        "timestamp": "2026-08-28T13:53:05"
+      },
+      {
+        "audit_id": "AUD-ed4db989d0",
+        "user_id": "U-002",
+        "action": "CREATE_PRODUCT",
+        "entity_type": "product",
+        "entity_id": "P-EEFD8E4728",
+        "old_value": null,
+        "new_value": "HTTP Trace Product",
+        "timestamp": "2026-08-28T13:53:05"
+      },
+      {
+        "audit_id": "AUD-b47f9be96b",
+        "user_id": "U-002",
+        "action": "DELETE_PRODUCT",
+        "entity_type": "product",
+        "entity_id": "P-EEFD8E4728",
+        "old_value": "HTTP Trace Product",
+        "new_value": null,
+        "timestamp": "2026-08-28T13:53:05"
+      },
+      {
+        "audit_id": "AUD-142733",
+        "user_id": "U-002",
+        "action": "CREATE_PURCHASE_REQUEST",
+        "entity_type": "purchase_order",
+        "entity_id": "PR-2026-142733",
+        "old_value": null,
+        "new_value": "PR-2026-142733",
+        "timestamp": "2026-08-28T14:27:33"
+      },
+      {
+        "audit_id": "AUD-142738",
+        "user_id": "U-002",
+        "action": "CREATE_PURCHASE_REQUEST",
+        "entity_type": "purchase_order",
+        "entity_id": "PR-2026-142738",
+        "old_value": null,
+        "new_value": "PR-2026-142738",
+        "timestamp": "2026-08-28T14:27:38"
+      }
+    ],
+    "demand_points": [
+      {
+        "id": 1,
+        "day_offset": -60,
+        "historical": 1920,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 2,
+        "day_offset": -59,
+        "historical": 1926,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 3,
+        "day_offset": -58,
+        "historical": 1932,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 4,
+        "day_offset": -57,
+        "historical": 1970,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 5,
+        "day_offset": -56,
+        "historical": 1976,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 6,
+        "day_offset": -55,
+        "historical": 1950,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 7,
+        "day_offset": -54,
+        "historical": 1956,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 8,
+        "day_offset": -53,
+        "historical": 1962,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 9,
+        "day_offset": -52,
+        "historical": 1968,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 10,
+        "day_offset": -51,
+        "historical": 1974,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 11,
+        "day_offset": -50,
+        "historical": 2012,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 12,
+        "day_offset": -49,
+        "historical": 2018,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 13,
+        "day_offset": -48,
+        "historical": 1992,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 14,
+        "day_offset": -47,
+        "historical": 1998,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 15,
+        "day_offset": -46,
+        "historical": 2004,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 16,
+        "day_offset": -45,
+        "historical": 2010,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 17,
+        "day_offset": -44,
+        "historical": 2016,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 18,
+        "day_offset": -43,
+        "historical": 2054,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 19,
+        "day_offset": -42,
+        "historical": 2060,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 20,
+        "day_offset": -41,
+        "historical": 2034,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 21,
+        "day_offset": -40,
+        "historical": 2040,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 22,
+        "day_offset": -39,
+        "historical": 2046,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 23,
+        "day_offset": -38,
+        "historical": 2052,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 24,
+        "day_offset": -37,
+        "historical": 2058,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 25,
+        "day_offset": -36,
+        "historical": 2096,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 26,
+        "day_offset": -35,
+        "historical": 2102,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 27,
+        "day_offset": -34,
+        "historical": 2076,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 28,
+        "day_offset": -33,
+        "historical": 2082,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 29,
+        "day_offset": -32,
+        "historical": 2088,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 30,
+        "day_offset": -31,
+        "historical": 2094,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 31,
+        "day_offset": -30,
+        "historical": 2100,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 32,
+        "day_offset": -29,
+        "historical": 2138,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 33,
+        "day_offset": -28,
+        "historical": 2144,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 34,
+        "day_offset": -27,
+        "historical": 2118,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 35,
+        "day_offset": -26,
+        "historical": 2124,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 36,
+        "day_offset": -25,
+        "historical": 2130,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 37,
+        "day_offset": -24,
+        "historical": 2136,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 38,
+        "day_offset": -23,
+        "historical": 2142,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 39,
+        "day_offset": -22,
+        "historical": 2180,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 40,
+        "day_offset": -21,
+        "historical": 2186,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 41,
+        "day_offset": -20,
+        "historical": 2160,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 42,
+        "day_offset": -19,
+        "historical": 2193,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 43,
+        "day_offset": -18,
+        "historical": 2226,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 44,
+        "day_offset": -17,
+        "historical": 2259,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 45,
+        "day_offset": -16,
+        "historical": 2293,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 46,
+        "day_offset": -15,
+        "historical": 2360,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 47,
+        "day_offset": -14,
+        "historical": 2395,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 48,
+        "day_offset": -13,
+        "historical": 2394,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 49,
+        "day_offset": -12,
+        "historical": 2428,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 50,
+        "day_offset": -11,
+        "historical": 2463,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 51,
+        "day_offset": -10,
+        "historical": 2497,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 52,
+        "day_offset": -9,
+        "historical": 2532,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 53,
+        "day_offset": -8,
+        "historical": 2603,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 54,
+        "day_offset": -7,
+        "historical": 2638,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 55,
+        "day_offset": -6,
+        "historical": 2636,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 56,
+        "day_offset": -5,
+        "historical": 2671,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 57,
+        "day_offset": -4,
+        "historical": 2707,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 58,
+        "day_offset": -3,
+        "historical": 2742,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 59,
+        "day_offset": -2,
+        "historical": 2778,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 60,
+        "day_offset": -1,
+        "historical": 2853,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 61,
+        "day_offset": 0,
+        "historical": 2890,
+        "forecast": null,
+        "lower_bound": null,
+        "upper_bound": null
+      },
+      {
+        "id": 62,
+        "day_offset": 1,
+        "historical": null,
+        "forecast": 2982,
+        "lower_bound": 2683,
+        "upper_bound": 3339
+      },
+      {
+        "id": 63,
+        "day_offset": 2,
+        "historical": null,
+        "forecast": 3074,
+        "lower_bound": 2766,
+        "upper_bound": 3442
+      },
+      {
+        "id": 64,
+        "day_offset": 3,
+        "historical": null,
+        "forecast": 3166,
+        "lower_bound": 2849,
+        "upper_bound": 3545
+      },
+      {
+        "id": 65,
+        "day_offset": 4,
+        "historical": null,
+        "forecast": 3258,
+        "lower_bound": 2932,
+        "upper_bound": 3648
+      },
+      {
+        "id": 66,
+        "day_offset": 5,
+        "historical": null,
+        "forecast": 3350,
+        "lower_bound": 3015,
+        "upper_bound": 3752
+      },
+      {
+        "id": 67,
+        "day_offset": 6,
+        "historical": null,
+        "forecast": 3442,
+        "lower_bound": 3097,
+        "upper_bound": 3855
+      },
+      {
+        "id": 68,
+        "day_offset": 7,
+        "historical": null,
+        "forecast": 3534,
+        "lower_bound": 3180,
+        "upper_bound": 3958
+      },
+      {
+        "id": 69,
+        "day_offset": 8,
+        "historical": null,
+        "forecast": 3626,
+        "lower_bound": 3263,
+        "upper_bound": 4061
+      },
+      {
+        "id": 70,
+        "day_offset": 9,
+        "historical": null,
+        "forecast": 3718,
+        "lower_bound": 3346,
+        "upper_bound": 4164
+      },
+      {
+        "id": 71,
+        "day_offset": 10,
+        "historical": null,
+        "forecast": 3810,
+        "lower_bound": 3429,
+        "upper_bound": 4267
+      },
+      {
+        "id": 72,
+        "day_offset": 11,
+        "historical": null,
+        "forecast": 3902,
+        "lower_bound": 3511,
+        "upper_bound": 4370
+      },
+      {
+        "id": 73,
+        "day_offset": 12,
+        "historical": null,
+        "forecast": 3994,
+        "lower_bound": 3594,
+        "upper_bound": 4473
+      },
+      {
+        "id": 74,
+        "day_offset": 13,
+        "historical": null,
+        "forecast": 4086,
+        "lower_bound": 3677,
+        "upper_bound": 4576
+      },
+      {
+        "id": 75,
+        "day_offset": 14,
+        "historical": null,
+        "forecast": 4178,
+        "lower_bound": 3760,
+        "upper_bound": 4679
+      },
+      {
+        "id": 76,
+        "day_offset": 15,
+        "historical": null,
+        "forecast": 4270,
+        "lower_bound": 3843,
+        "upper_bound": 4782
+      },
+      {
+        "id": 77,
+        "day_offset": 16,
+        "historical": null,
+        "forecast": 4362,
+        "lower_bound": 3925,
+        "upper_bound": 4885
+      },
+      {
+        "id": 78,
+        "day_offset": 17,
+        "historical": null,
+        "forecast": 4454,
+        "lower_bound": 4008,
+        "upper_bound": 4988
+      },
+      {
+        "id": 79,
+        "day_offset": 18,
+        "historical": null,
+        "forecast": 4546,
+        "lower_bound": 4091,
+        "upper_bound": 5091
+      },
+      {
+        "id": 80,
+        "day_offset": 19,
+        "historical": null,
+        "forecast": 4638,
+        "lower_bound": 4174,
+        "upper_bound": 5194
+      },
+      {
+        "id": 81,
+        "day_offset": 20,
+        "historical": null,
+        "forecast": 4730,
+        "lower_bound": 4257,
+        "upper_bound": 5297
+      },
+      {
+        "id": 82,
+        "day_offset": 21,
+        "historical": null,
+        "forecast": 4822,
+        "lower_bound": 4339,
+        "upper_bound": 5400
+      },
+      {
+        "id": 83,
+        "day_offset": 22,
+        "historical": null,
+        "forecast": 4914,
+        "lower_bound": 4422,
+        "upper_bound": 5503
+      },
+      {
+        "id": 84,
+        "day_offset": 23,
+        "historical": null,
+        "forecast": 5006,
+        "lower_bound": 4505,
+        "upper_bound": 5606
+      },
+      {
+        "id": 85,
+        "day_offset": 24,
+        "historical": null,
+        "forecast": 5098,
+        "lower_bound": 4588,
+        "upper_bound": 5709
+      },
+      {
+        "id": 86,
+        "day_offset": 25,
+        "historical": null,
+        "forecast": 5190,
+        "lower_bound": 4671,
+        "upper_bound": 5812
+      },
+      {
+        "id": 87,
+        "day_offset": 26,
+        "historical": null,
+        "forecast": 5282,
+        "lower_bound": 4753,
+        "upper_bound": 5915
+      },
+      {
+        "id": 88,
+        "day_offset": 27,
+        "historical": null,
+        "forecast": 5374,
+        "lower_bound": 4836,
+        "upper_bound": 6018
+      },
+      {
+        "id": 89,
+        "day_offset": 28,
+        "historical": null,
+        "forecast": 5466,
+        "lower_bound": 4919,
+        "upper_bound": 6121
+      },
+      {
+        "id": 90,
+        "day_offset": 29,
+        "historical": null,
+        "forecast": 5558,
+        "lower_bound": 5002,
+        "upper_bound": 6224
+      },
+      {
+        "id": 91,
+        "day_offset": 30,
+        "historical": null,
+        "forecast": 5650,
+        "lower_bound": 5085,
+        "upper_bound": 6328
+      }
+    ],
+    "festival_demand": [
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-LED",
+        "year": 2025,
+        "normal_demand": 2400,
+        "festival_demand": 5600,
+        "demand_multiplier": 2.33
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-GFT",
+        "year": 2025,
+        "normal_demand": 3100,
+        "festival_demand": 5600,
+        "demand_multiplier": 1.81
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-DIY",
+        "year": 2025,
+        "normal_demand": 4800,
+        "festival_demand": 9100,
+        "demand_multiplier": 1.9
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-RNG",
+        "year": 2025,
+        "normal_demand": 1200,
+        "festival_demand": 2100,
+        "demand_multiplier": 1.75
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-SWT",
+        "year": 2025,
+        "normal_demand": 900,
+        "festival_demand": 1700,
+        "demand_multiplier": 1.89
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-FRY",
+        "year": 2025,
+        "normal_demand": 1800,
+        "festival_demand": 3400,
+        "demand_multiplier": 1.89
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-CND",
+        "year": 2025,
+        "normal_demand": 800,
+        "festival_demand": 1450,
+        "demand_multiplier": 1.81
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-WRP",
+        "year": 2025,
+        "normal_demand": 2600,
+        "festival_demand": 4900,
+        "demand_multiplier": 1.88
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-LAN",
+        "year": 2025,
+        "normal_demand": 2200,
+        "festival_demand": 4300,
+        "demand_multiplier": 1.95
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-BAT",
+        "year": 2025,
+        "normal_demand": 1500,
+        "festival_demand": 2400,
+        "demand_multiplier": 1.6
+      },
+      {
+        "festival_id": "F-DIW",
+        "product_id": "P-KBD",
+        "year": 2025,
+        "normal_demand": 280,
+        "festival_demand": 360,
+        "demand_multiplier": 1.29
+      },
+      {
+        "festival_id": "F-NAV",
+        "product_id": "P-LED",
+        "year": 2025,
+        "normal_demand": 2400,
+        "festival_demand": 3600,
+        "demand_multiplier": 1.5
+      },
+      {
+        "festival_id": "F-CHR",
+        "product_id": "P-LED",
+        "year": 2025,
+        "normal_demand": 2400,
+        "festival_demand": 3100,
+        "demand_multiplier": 1.29
+      }
+    ],
+    "festivals": [
+      {
+        "festival_id": "F-DIW",
+        "festival_name": "Diwali",
+        "start_date": "2026-10-20",
+        "end_date": "2026-10-24",
+        "region": "Pan-India",
+        "category": "Festival Decoration",
+        "historical_demand_multiplier": 2.33,
+        "expected_demand_multiplier": 1.64,
+        "festival_importance": "CRITICAL"
+      },
+      {
+        "festival_id": "F-NAV",
+        "festival_name": "Navratri",
+        "start_date": "2026-10-11",
+        "end_date": "2026-10-19",
+        "region": "West India",
+        "category": "Festival Decoration",
+        "historical_demand_multiplier": 1.7,
+        "expected_demand_multiplier": 1.42,
+        "festival_importance": "HIGH"
+      },
+      {
+        "festival_id": "F-DUS",
+        "festival_name": "Dussehra",
+        "start_date": "2026-10-21",
+        "end_date": "2026-10-21",
+        "region": "North India",
+        "category": "Festival Decoration",
+        "historical_demand_multiplier": 1.5,
+        "expected_demand_multiplier": 1.28,
+        "festival_importance": "MEDIUM"
+      },
+      {
+        "festival_id": "F-CHR",
+        "festival_name": "Christmas",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-25",
+        "region": "Pan-India",
+        "category": "Home",
+        "historical_demand_multiplier": 1.9,
+        "expected_demand_multiplier": 1.55,
+        "festival_importance": "HIGH"
+      },
+      {
+        "festival_id": "F-NYR",
+        "festival_name": "New Year",
+        "start_date": "2027-01-01",
+        "end_date": "2027-01-01",
+        "region": "Pan-India",
+        "category": "Electronics",
+        "historical_demand_multiplier": 1.6,
+        "expected_demand_multiplier": 1.35,
+        "festival_importance": "MEDIUM"
+      },
+      {
+        "festival_id": "F-HOL",
+        "festival_name": "Holi",
+        "start_date": "2027-03-03",
+        "end_date": "2027-03-04",
+        "region": "North India",
+        "category": "Festival Decoration",
+        "historical_demand_multiplier": 1.8,
+        "expected_demand_multiplier": 1.5,
+        "festival_importance": "HIGH"
+      },
+      {
+        "festival_id": "F-EID",
+        "festival_name": "Eid",
+        "start_date": "2027-03-21",
+        "end_date": "2027-03-22",
+        "region": "Pan-India",
+        "category": "Food",
+        "historical_demand_multiplier": 1.65,
+        "expected_demand_multiplier": 1.4,
+        "festival_importance": "HIGH"
+      },
+      {
+        "festival_id": "F-PON",
+        "festival_name": "Pongal",
+        "start_date": "2027-01-15",
+        "end_date": "2027-01-17",
+        "region": "South India",
+        "category": "Food",
+        "historical_demand_multiplier": 1.55,
+        "expected_demand_multiplier": 1.32,
+        "festival_importance": "MEDIUM"
+      },
+      {
+        "festival_id": "F-ONA",
+        "festival_name": "Onam",
+        "start_date": "2026-08-26",
+        "end_date": "2026-09-04",
+        "region": "Kerala",
+        "category": "Food",
+        "historical_demand_multiplier": 1.7,
+        "expected_demand_multiplier": 1.38,
+        "festival_importance": "MEDIUM"
+      },
+      {
+        "festival_id": "F-IND",
+        "festival_name": "Independence Day",
+        "start_date": "2026-08-15",
+        "end_date": "2026-08-15",
+        "region": "Pan-India",
+        "category": "Decor",
+        "historical_demand_multiplier": 1.25,
+        "expected_demand_multiplier": 1.12,
+        "festival_importance": "LOW"
+      },
+      {
+        "festival_id": "F-REP",
+        "festival_name": "Republic Day",
+        "start_date": "2027-01-26",
+        "end_date": "2027-01-26",
+        "region": "Pan-India",
+        "category": "Decor",
+        "historical_demand_multiplier": 1.2,
+        "expected_demand_multiplier": 1.1,
+        "festival_importance": "LOW"
+      },
+      {
+        "festival_id": "F-DUR",
+        "festival_name": "Durga Puja",
+        "start_date": "2026-10-17",
+        "end_date": "2026-10-21",
+        "region": "East India",
+        "category": "Festival Decoration",
+        "historical_demand_multiplier": 1.85,
+        "expected_demand_multiplier": 1.48,
+        "festival_importance": "HIGH"
+      }
+    ],
+    "forecasts": [
+      {
+        "product_id": "P-LED",
+        "predicted_demand": 4800,
+        "lower_bound": 4300,
+        "upper_bound": 5400,
+        "confidence_score": 92,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-GFT",
+        "predicted_demand": 6400,
+        "lower_bound": 5600,
+        "upper_bound": 7200,
+        "confidence_score": 88,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-DIY",
+        "predicted_demand": 9200,
+        "lower_bound": 8100,
+        "upper_bound": 10400,
+        "confidence_score": 86,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-RNG",
+        "predicted_demand": 2100,
+        "lower_bound": 1800,
+        "upper_bound": 2500,
+        "confidence_score": 84,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-SWT",
+        "predicted_demand": 1800,
+        "lower_bound": 1500,
+        "upper_bound": 2200,
+        "confidence_score": 81,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-FRY",
+        "predicted_demand": 3600,
+        "lower_bound": 3100,
+        "upper_bound": 4100,
+        "confidence_score": 89,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-CND",
+        "predicted_demand": 1400,
+        "lower_bound": 1100,
+        "upper_bound": 1750,
+        "confidence_score": 80,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-JKT",
+        "predicted_demand": 2400,
+        "lower_bound": 2000,
+        "upper_bound": 2800,
+        "confidence_score": 83,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-KBD",
+        "predicted_demand": 420,
+        "lower_bound": 360,
+        "upper_bound": 500,
+        "confidence_score": 90,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-SCN",
+        "predicted_demand": 70,
+        "lower_bound": 50,
+        "upper_bound": 90,
+        "confidence_score": 78,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-PLT",
+        "predicted_demand": 180,
+        "lower_bound": 140,
+        "upper_bound": 230,
+        "confidence_score": 82,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-WRP",
+        "predicted_demand": 5100,
+        "lower_bound": 4500,
+        "upper_bound": 5800,
+        "confidence_score": 85,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-LAN",
+        "predicted_demand": 4700,
+        "lower_bound": 4000,
+        "upper_bound": 5400,
+        "confidence_score": 87,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-SPK",
+        "predicted_demand": 260,
+        "lower_bound": 210,
+        "upper_bound": 320,
+        "confidence_score": 84,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-MUG",
+        "predicted_demand": 900,
+        "lower_bound": 740,
+        "upper_bound": 1100,
+        "confidence_score": 79,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-RUG",
+        "predicted_demand": 410,
+        "lower_bound": 340,
+        "upper_bound": 490,
+        "confidence_score": 81,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-BAT",
+        "predicted_demand": 2600,
+        "lower_bound": 2200,
+        "upper_bound": 3100,
+        "confidence_score": 91,
+        "forecast_horizon_days": 30
+      },
+      {
+        "product_id": "P-TAP",
+        "predicted_demand": 210,
+        "lower_bound": 170,
+        "upper_bound": 260,
+        "confidence_score": 88,
+        "forecast_horizon_days": 30
+      }
+    ],
+    "inventory": [
+      {
+        "inventory_id": "INV-LED",
+        "product_id": "P-LED",
+        "warehouse_id": "WH-A",
+        "current_stock": 1100,
+        "reserved_stock": 60,
+        "damaged_stock": 20,
+        "in_transit_stock": 400,
+        "last_updated": "2026-08-28T12:34:23"
+      },
+      {
+        "inventory_id": "INV-LED-B",
+        "product_id": "P-LED",
+        "warehouse_id": "WH-B",
+        "current_stock": 280,
+        "reserved_stock": 0,
+        "damaged_stock": 0,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T12:34:23"
+      },
+      {
+        "inventory_id": "INV-GFT",
+        "product_id": "P-GFT",
+        "warehouse_id": "WH-A",
+        "current_stock": 5000,
+        "reserved_stock": 200,
+        "damaged_stock": 40,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-DIY",
+        "product_id": "P-DIY",
+        "warehouse_id": "WH-A",
+        "current_stock": 3100,
+        "reserved_stock": 100,
+        "damaged_stock": 80,
+        "in_transit_stock": 600,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-RNG",
+        "product_id": "P-RNG",
+        "warehouse_id": "WH-B",
+        "current_stock": 860,
+        "reserved_stock": 40,
+        "damaged_stock": 10,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-SWT",
+        "product_id": "P-SWT",
+        "warehouse_id": "WH-B",
+        "current_stock": 420,
+        "reserved_stock": 80,
+        "damaged_stock": 15,
+        "in_transit_stock": 200,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-FRY",
+        "product_id": "P-FRY",
+        "warehouse_id": "WH-C",
+        "current_stock": 540,
+        "reserved_stock": 30,
+        "damaged_stock": 8,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-CND",
+        "product_id": "P-CND",
+        "warehouse_id": "WH-C",
+        "current_stock": 980,
+        "reserved_stock": 50,
+        "damaged_stock": 12,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-JKT",
+        "product_id": "P-JKT",
+        "warehouse_id": "WH-D",
+        "current_stock": 8200,
+        "reserved_stock": 40,
+        "damaged_stock": 20,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-KBD",
+        "product_id": "P-KBD",
+        "warehouse_id": "WH-B",
+        "current_stock": 310,
+        "reserved_stock": 20,
+        "damaged_stock": 5,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-SCN",
+        "product_id": "P-SCN",
+        "warehouse_id": "WH-A",
+        "current_stock": 46,
+        "reserved_stock": 4,
+        "damaged_stock": 0,
+        "in_transit_stock": 12,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-PLT",
+        "product_id": "P-PLT",
+        "warehouse_id": "WH-A",
+        "current_stock": 210,
+        "reserved_stock": 10,
+        "damaged_stock": 6,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-WRP",
+        "product_id": "P-WRP",
+        "warehouse_id": "WH-A",
+        "current_stock": 2400,
+        "reserved_stock": 80,
+        "damaged_stock": 20,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-LAN",
+        "product_id": "P-LAN",
+        "warehouse_id": "WH-C",
+        "current_stock": 1900,
+        "reserved_stock": 60,
+        "damaged_stock": 30,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-SPK",
+        "product_id": "P-SPK",
+        "warehouse_id": "WH-B",
+        "current_stock": 88,
+        "reserved_stock": 8,
+        "damaged_stock": 2,
+        "in_transit_stock": 40,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-MUG",
+        "product_id": "P-MUG",
+        "warehouse_id": "WH-D",
+        "current_stock": 640,
+        "reserved_stock": 20,
+        "damaged_stock": 10,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-RUG",
+        "product_id": "P-RUG",
+        "warehouse_id": "WH-D",
+        "current_stock": 275,
+        "reserved_stock": 15,
+        "damaged_stock": 5,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-BAT",
+        "product_id": "P-BAT",
+        "warehouse_id": "WH-B",
+        "current_stock": 4200,
+        "reserved_stock": 100,
+        "damaged_stock": 0,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      },
+      {
+        "inventory_id": "INV-TAP",
+        "product_id": "P-TAP",
+        "warehouse_id": "WH-A",
+        "current_stock": 190,
+        "reserved_stock": 10,
+        "damaged_stock": 4,
+        "in_transit_stock": 0,
+        "last_updated": "2026-08-28T10:42:00"
+      }
+    ],
+    "inventory_transactions": [
+      {
+        "transaction_id": "TX-fab6ded8",
+        "product_id": "P-KBD",
+        "warehouse_id": "WH-B",
+        "to_warehouse_id": null,
+        "transaction_type": "STOCK_IN",
+        "quantity": 500,
+        "reference_id": "PO-2026-00370",
+        "performed_by": "Neha Kapoor",
+        "timestamp": "2026-08-28T09:42:00",
+        "reason": "Received from ABC supplier"
+      },
+      {
+        "transaction_id": "TX-58ec910d",
+        "product_id": "P-LED",
+        "warehouse_id": "WH-A",
+        "to_warehouse_id": null,
+        "transaction_type": "STOCK_OUT",
+        "quantity": 120,
+        "reference_id": "SO-8821",
+        "performed_by": "Neha Kapoor",
+        "timestamp": "2026-08-28T08:20:00",
+        "reason": "Retail dispatch"
+      },
+      {
+        "transaction_id": "TX-7273da0c",
+        "product_id": "P-GFT",
+        "warehouse_id": "WH-A",
+        "to_warehouse_id": "WH-B",
+        "transaction_type": "TRANSFER",
+        "quantity": 300,
+        "reference_id": "TR-441",
+        "performed_by": "Alex Mehta",
+        "timestamp": "2026-08-27T04:42:00",
+        "reason": "Balance Pune demand"
+      },
+      {
+        "transaction_id": "TX-b6165b10",
+        "product_id": "P-SWT",
+        "warehouse_id": "WH-B",
+        "to_warehouse_id": null,
+        "transaction_type": "STOCK_OUT",
+        "quantity": 80,
+        "reference_id": "SO-8790",
+        "performed_by": "Neha Kapoor",
+        "timestamp": "2026-08-27T02:42:00",
+        "reason": "Modern Trade"
+      },
+      {
+        "transaction_id": "TX-8c8a11e0",
+        "product_id": "P-FRY",
+        "warehouse_id": "WH-C",
+        "to_warehouse_id": null,
+        "transaction_type": "ADJUSTMENT",
+        "quantity": 18,
+        "reference_id": "ADJ-12",
+        "performed_by": "Alex Mehta",
+        "timestamp": "2026-08-26T10:42:00",
+        "reason": "Cycle count"
+      },
+      {
+        "transaction_id": "TX-61863838",
+        "product_id": "P-LED",
+        "warehouse_id": "WH-A",
+        "to_warehouse_id": null,
+        "transaction_type": "DAMAGED",
+        "quantity": 20,
+        "reference_id": "DMG-9",
+        "performed_by": "Neha Kapoor",
+        "timestamp": "2026-08-25T10:42:00",
+        "reason": "Carton crush"
+      },
+      {
+        "transaction_id": "TX-a6c1e046",
+        "product_id": "P-DIY",
+        "warehouse_id": "WH-A",
+        "to_warehouse_id": null,
+        "transaction_type": "STOCK_IN",
+        "quantity": 900,
+        "reference_id": "PO-2026-00301",
+        "performed_by": "Neha Kapoor",
+        "timestamp": "2026-08-24T10:42:00",
+        "reason": "Inbound"
+      },
+      {
+        "transaction_id": "TX-3e1df2a9",
+        "product_id": "P-KBD",
+        "warehouse_id": "WH-B",
+        "to_warehouse_id": null,
+        "transaction_type": "STOCK_OUT",
+        "quantity": 430,
+        "reference_id": "SO-8701",
+        "performed_by": "Neha Kapoor",
+        "timestamp": "2026-08-23T10:42:00",
+        "reason": "Unusual spike"
+      },
+      {
+        "transaction_id": "TX-03ce184c",
+        "product_id": "P-LED",
+        "warehouse_id": "WH-B",
+        "to_warehouse_id": null,
+        "transaction_type": "STOCK_IN",
+        "quantity": 100,
+        "reference_id": null,
+        "performed_by": "Alex Mehta",
+        "timestamp": "2026-08-28T12:34:18",
+        "reason": "Operational update"
+      },
+      {
+        "transaction_id": "TX-34d39865",
+        "product_id": "P-LED",
+        "warehouse_id": "WH-A",
+        "to_warehouse_id": "WH-B",
+        "transaction_type": "TRANSFER",
+        "quantity": 100,
+        "reference_id": null,
+        "performed_by": "Alex Mehta",
+        "timestamp": "2026-08-28T12:34:23",
+        "reason": "Operational update"
+      }
+    ],
+    "notifications": [
+      {
+        "notification_id": "N-1",
+        "severity": "CRITICAL",
+        "title": "LED Lights may stock out in 8 days",
+        "body": "Coverage is below supplier lead time ahead of Diwali.",
+        "created_at": "2026-08-28T10:24:00",
+        "is_read": 0
+      },
+      {
+        "notification_id": "N-2",
+        "severity": "HIGH",
+        "title": "Warehouse C is at 100% capacity",
+        "body": "Fast-pick zones are constrained. Consider overflow to Warehouse D.",
+        "created_at": "2026-08-28T08:42:00",
+        "is_read": 0
+      },
+      {
+        "notification_id": "N-3",
+        "severity": "MEDIUM",
+        "title": "Diwali demand forecast increased by 8%",
+        "body": "Festival intelligence refreshed with latest regional sales.",
+        "created_at": "2026-08-28T05:42:00",
+        "is_read": 0
+      },
+      {
+        "notification_id": "N-4",
+        "severity": "INFO",
+        "title": "IntellStock recommends ordering 4,100 LED Lights",
+        "body": "Explainable recommendation is ready for procurement review.",
+        "created_at": "2026-08-28T04:42:00",
+        "is_read": 0
+      },
+      {
+        "notification_id": "N-5",
+        "severity": "HIGH",
+        "title": "Unusual movement on Wireless Keyboard",
+        "body": "430 units moved vs expected ~120. Anomaly score 92.",
+        "created_at": "2026-08-27T10:42:00",
+        "is_read": 1
+      }
+    ],
+    "products": [
+      {
+        "product_id": "P-LED",
+        "sku": "LED-102",
+        "product_name": "Decorative LED Lights",
+        "category": "Festival Decoration",
+        "subcategory": "Lighting",
+        "brand": "BrightLite",
+        "unit": "unit",
+        "unit_cost": 120.0,
+        "selling_price": 250.0,
+        "reorder_point": 800,
+        "safety_stock": 500,
+        "lead_time_days": 6,
+        "shelf_life_days": 730,
+        "minimum_order_quantity": 200,
+        "maximum_stock": 12000,
+        "supplier_id": "SUP-ABC",
+        "warehouse_id": "WH-A",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-GFT",
+        "sku": "GFT-204",
+        "product_name": "Premium Gift Boxes",
+        "category": "Festival Decoration",
+        "subcategory": "Packaging",
+        "brand": "Festiva",
+        "unit": "unit",
+        "unit_cost": 45.0,
+        "selling_price": 110.0,
+        "reorder_point": 1500,
+        "safety_stock": 800,
+        "lead_time_days": 8,
+        "shelf_life_days": 365,
+        "minimum_order_quantity": 300,
+        "maximum_stock": 18000,
+        "supplier_id": "SUP-FES",
+        "warehouse_id": "WH-A",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-DIY",
+        "sku": "DIY-118",
+        "product_name": "Clay Diyas (pack of 12)",
+        "category": "Festival Decoration",
+        "subcategory": "Lighting",
+        "brand": "Festiva",
+        "unit": "pack",
+        "unit_cost": 28.0,
+        "selling_price": 75.0,
+        "reorder_point": 2000,
+        "safety_stock": 900,
+        "lead_time_days": 5,
+        "shelf_life_days": 180,
+        "minimum_order_quantity": 400,
+        "maximum_stock": 25000,
+        "supplier_id": "SUP-FES",
+        "warehouse_id": "WH-A",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-RNG",
+        "sku": "RNG-331",
+        "product_name": "Rangoli Color Kit",
+        "category": "Festival Decoration",
+        "subcategory": "Decor",
+        "brand": "HomeGlow",
+        "unit": "kit",
+        "unit_cost": 55.0,
+        "selling_price": 140.0,
+        "reorder_point": 900,
+        "safety_stock": 400,
+        "lead_time_days": 7,
+        "shelf_life_days": 540,
+        "minimum_order_quantity": 150,
+        "maximum_stock": 8000,
+        "supplier_id": "SUP-HOM",
+        "warehouse_id": "WH-B",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-SWT",
+        "sku": "SWT-090",
+        "product_name": "Festive Sweets Assortment",
+        "category": "Food",
+        "subcategory": "Confectionery",
+        "brand": "Festiva",
+        "unit": "box",
+        "unit_cost": 180.0,
+        "selling_price": 320.0,
+        "reorder_point": 600,
+        "safety_stock": 250,
+        "lead_time_days": 4,
+        "shelf_life_days": 45,
+        "minimum_order_quantity": 80,
+        "maximum_stock": 4000,
+        "supplier_id": "SUP-FES",
+        "warehouse_id": "WH-B",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-FRY",
+        "sku": "FRY-441",
+        "product_name": "Fairy Lights 20m",
+        "category": "Festival Decoration",
+        "subcategory": "Lighting",
+        "brand": "BrightLite",
+        "unit": "unit",
+        "unit_cost": 95.0,
+        "selling_price": 210.0,
+        "reorder_point": 700,
+        "safety_stock": 350,
+        "lead_time_days": 6,
+        "shelf_life_days": 730,
+        "minimum_order_quantity": 180,
+        "maximum_stock": 9000,
+        "supplier_id": "SUP-BRI",
+        "warehouse_id": "WH-C",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-CND",
+        "sku": "CND-212",
+        "product_name": "Scented Candles",
+        "category": "Home",
+        "subcategory": "Decor",
+        "brand": "HomeGlow",
+        "unit": "unit",
+        "unit_cost": 70.0,
+        "selling_price": 160.0,
+        "reorder_point": 500,
+        "safety_stock": 200,
+        "lead_time_days": 9,
+        "shelf_life_days": 365,
+        "minimum_order_quantity": 120,
+        "maximum_stock": 6000,
+        "supplier_id": "SUP-HOM",
+        "warehouse_id": "WH-C",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-JKT",
+        "sku": "JKT-088",
+        "product_name": "Winter Jackets",
+        "category": "Apparel",
+        "subcategory": "Outerwear",
+        "brand": "NorthPeak",
+        "unit": "unit",
+        "unit_cost": 890.0,
+        "selling_price": 1890.0,
+        "reorder_point": 400,
+        "safety_stock": 150,
+        "lead_time_days": 12,
+        "shelf_life_days": 720,
+        "minimum_order_quantity": 50,
+        "maximum_stock": 3000,
+        "supplier_id": "SUP-NOR",
+        "warehouse_id": "WH-D",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-KBD",
+        "sku": "KBD-501",
+        "product_name": "Wireless Keyboard",
+        "category": "Electronics",
+        "subcategory": "Peripherals",
+        "brand": "TechNest",
+        "unit": "unit",
+        "unit_cost": 620.0,
+        "selling_price": 1290.0,
+        "reorder_point": 180,
+        "safety_stock": 80,
+        "lead_time_days": 5,
+        "shelf_life_days": 1095,
+        "minimum_order_quantity": 40,
+        "maximum_stock": 2000,
+        "supplier_id": "SUP-TEC",
+        "warehouse_id": "WH-B",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-SCN",
+        "sku": "SCN-019",
+        "product_name": "Barcode Scanner",
+        "category": "Assets-Ready",
+        "subcategory": "Hardware",
+        "brand": "TechNest",
+        "unit": "unit",
+        "unit_cost": 2400.0,
+        "selling_price": 4100.0,
+        "reorder_point": 40,
+        "safety_stock": 20,
+        "lead_time_days": 10,
+        "shelf_life_days": 1825,
+        "minimum_order_quantity": 10,
+        "maximum_stock": 400,
+        "supplier_id": "SUP-TEC",
+        "warehouse_id": "WH-A",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-PLT",
+        "sku": "PLT-003",
+        "product_name": "Plastic Pallets",
+        "category": "Warehouse",
+        "subcategory": "Handling",
+        "brand": "NorthPeak",
+        "unit": "unit",
+        "unit_cost": 950.0,
+        "selling_price": 1400.0,
+        "reorder_point": 80,
+        "safety_stock": 40,
+        "lead_time_days": 14,
+        "shelf_life_days": 2555,
+        "minimum_order_quantity": 20,
+        "maximum_stock": 800,
+        "supplier_id": "SUP-NOR",
+        "warehouse_id": "WH-A",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-WRP",
+        "sku": "WRP-277",
+        "product_name": "Gift Wrap Rolls",
+        "category": "Festival Decoration",
+        "subcategory": "Packaging",
+        "brand": "Festiva",
+        "unit": "roll",
+        "unit_cost": 35.0,
+        "selling_price": 90.0,
+        "reorder_point": 1100,
+        "safety_stock": 500,
+        "lead_time_days": 6,
+        "shelf_life_days": 540,
+        "minimum_order_quantity": 200,
+        "maximum_stock": 10000,
+        "supplier_id": "SUP-FES",
+        "warehouse_id": "WH-A",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-LAN",
+        "sku": "LAN-155",
+        "product_name": "Paper Lanterns",
+        "category": "Festival Decoration",
+        "subcategory": "Decor",
+        "brand": "HomeGlow",
+        "unit": "unit",
+        "unit_cost": 22.0,
+        "selling_price": 65.0,
+        "reorder_point": 1600,
+        "safety_stock": 700,
+        "lead_time_days": 5,
+        "shelf_life_days": 365,
+        "minimum_order_quantity": 300,
+        "maximum_stock": 15000,
+        "supplier_id": "SUP-HOM",
+        "warehouse_id": "WH-C",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-SPK",
+        "sku": "SPK-640",
+        "product_name": "Bluetooth Speakers",
+        "category": "Electronics",
+        "subcategory": "Audio",
+        "brand": "TechNest",
+        "unit": "unit",
+        "unit_cost": 1450.0,
+        "selling_price": 2890.0,
+        "reorder_point": 90,
+        "safety_stock": 40,
+        "lead_time_days": 8,
+        "shelf_life_days": 1095,
+        "minimum_order_quantity": 20,
+        "maximum_stock": 800,
+        "supplier_id": "SUP-TEC",
+        "warehouse_id": "WH-B",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-MUG",
+        "sku": "MUG-101",
+        "product_name": "Ceramic Festive Mugs",
+        "category": "Home",
+        "subcategory": "Tableware",
+        "brand": "HomeGlow",
+        "unit": "unit",
+        "unit_cost": 48.0,
+        "selling_price": 125.0,
+        "reorder_point": 400,
+        "safety_stock": 150,
+        "lead_time_days": 11,
+        "shelf_life_days": 1095,
+        "minimum_order_quantity": 100,
+        "maximum_stock": 3500,
+        "supplier_id": "SUP-HOM",
+        "warehouse_id": "WH-D",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-RUG",
+        "sku": "RUG-222",
+        "product_name": "Prayer Rugs",
+        "category": "Home",
+        "subcategory": "Textiles",
+        "brand": "NorthPeak",
+        "unit": "unit",
+        "unit_cost": 320.0,
+        "selling_price": 790.0,
+        "reorder_point": 200,
+        "safety_stock": 80,
+        "lead_time_days": 10,
+        "shelf_life_days": 1460,
+        "minimum_order_quantity": 40,
+        "maximum_stock": 1500,
+        "supplier_id": "SUP-NOR",
+        "warehouse_id": "WH-D",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-BAT",
+        "sku": "BAT-009",
+        "product_name": "AA Batteries (pack of 8)",
+        "category": "Electronics",
+        "subcategory": "Consumable",
+        "brand": "TechNest",
+        "unit": "pack",
+        "unit_cost": 85.0,
+        "selling_price": 160.0,
+        "reorder_point": 900,
+        "safety_stock": 400,
+        "lead_time_days": 4,
+        "shelf_life_days": 1095,
+        "minimum_order_quantity": 200,
+        "maximum_stock": 12000,
+        "supplier_id": "SUP-TEC",
+        "warehouse_id": "WH-B",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      },
+      {
+        "product_id": "P-TAP",
+        "sku": "TAP-077",
+        "product_name": "Packing Tape Carton",
+        "category": "Warehouse",
+        "subcategory": "Packaging",
+        "brand": "NorthPeak",
+        "unit": "carton",
+        "unit_cost": 210.0,
+        "selling_price": 340.0,
+        "reorder_point": 150,
+        "safety_stock": 60,
+        "lead_time_days": 7,
+        "shelf_life_days": 1095,
+        "minimum_order_quantity": 24,
+        "maximum_stock": 1200,
+        "supplier_id": "SUP-NOR",
+        "warehouse_id": "WH-A",
+        "status": "ACTIVE",
+        "product_description": "",
+        "image_url": ""
+      }
+    ],
+    "purchase_order_items": [
+      {
+        "id": 1,
+        "po_id": "PO-2026-00421",
+        "product_id": "P-LED",
+        "quantity": 4100,
+        "unit_cost": 120.0
+      },
+      {
+        "id": 2,
+        "po_id": "PO-2026-00408",
+        "product_id": "P-GFT",
+        "quantity": 4000,
+        "unit_cost": 45.0
+      },
+      {
+        "id": 3,
+        "po_id": "PO-2026-00391",
+        "product_id": "P-FRY",
+        "quantity": 1500,
+        "unit_cost": 95.0
+      },
+      {
+        "id": 4,
+        "po_id": "PO-2026-00370",
+        "product_id": "P-KBD",
+        "quantity": 120,
+        "unit_cost": 620.0
+      },
+      {
+        "id": 5,
+        "po_id": "PO-2026-00355",
+        "product_id": "P-CND",
+        "quantity": 1400,
+        "unit_cost": 70.0
+      },
+      {
+        "id": 6,
+        "po_id": "PO-2026-00340",
+        "product_id": "P-JKT",
+        "quantity": 50,
+        "unit_cost": 890.0
+      },
+      {
+        "id": 7,
+        "po_id": "PR-2026-00210",
+        "product_id": "P-SWT",
+        "quantity": 700,
+        "unit_cost": 180.0
+      },
+      {
+        "id": 8,
+        "po_id": "PR-2026-123614",
+        "product_id": "P-LED",
+        "quantity": 3880,
+        "unit_cost": 120.0
+      },
+      {
+        "id": 9,
+        "po_id": "PR-2026-142733",
+        "product_id": "P-LED",
+        "quantity": 4100,
+        "unit_cost": 120.0
+      },
+      {
+        "id": 10,
+        "po_id": "PR-2026-142738",
+        "product_id": "P-LED",
+        "quantity": 4100,
+        "unit_cost": 120.0
+      }
+    ],
+    "purchase_orders": [
+      {
+        "po_id": "PO-2026-00421",
+        "supplier_id": "SUP-ABC",
+        "warehouse_id": "WH-A",
+        "status": "IN_TRANSIT",
+        "order_date": "2026-08-18",
+        "expected_delivery_date": "2026-08-24",
+        "actual_delivery_date": null,
+        "total_value": 492000.0,
+        "created_by": "Ravi Iyer",
+        "notes": "LED Lights replenishment"
+      },
+      {
+        "po_id": "PO-2026-00408",
+        "supplier_id": "SUP-FES",
+        "warehouse_id": "WH-A",
+        "status": "ORDERED",
+        "order_date": "2026-08-21",
+        "expected_delivery_date": "2026-08-29",
+        "actual_delivery_date": null,
+        "total_value": 186000.0,
+        "created_by": "Ravi Iyer",
+        "notes": "Gift boxes"
+      },
+      {
+        "po_id": "PO-2026-00391",
+        "supplier_id": "SUP-BRI",
+        "warehouse_id": "WH-C",
+        "status": "APPROVED",
+        "order_date": "2026-08-22",
+        "expected_delivery_date": "2026-09-01",
+        "actual_delivery_date": null,
+        "total_value": 142500.0,
+        "created_by": "Ravi Iyer",
+        "notes": "Fairy lights"
+      },
+      {
+        "po_id": "PO-2026-00370",
+        "supplier_id": "SUP-TEC",
+        "warehouse_id": "WH-B",
+        "status": "RECEIVED",
+        "order_date": "2026-08-10",
+        "expected_delivery_date": "2026-08-16",
+        "actual_delivery_date": "2026-08-16",
+        "total_value": 74400.0,
+        "created_by": "Ravi Iyer",
+        "notes": "Keyboards"
+      },
+      {
+        "po_id": "PO-2026-00355",
+        "supplier_id": "SUP-HOM",
+        "warehouse_id": "WH-C",
+        "status": "PENDING",
+        "order_date": "2026-08-25",
+        "expected_delivery_date": "2026-09-04",
+        "actual_delivery_date": null,
+        "total_value": 98000.0,
+        "created_by": "Ravi Iyer",
+        "notes": "Candles"
+      },
+      {
+        "po_id": "PO-2026-00340",
+        "supplier_id": "SUP-NOR",
+        "warehouse_id": "WH-D",
+        "status": "DRAFT",
+        "order_date": "2026-08-27",
+        "expected_delivery_date": "2026-09-12",
+        "actual_delivery_date": null,
+        "total_value": 44500.0,
+        "created_by": "Ravi Iyer",
+        "notes": "Jackets hold"
+      },
+      {
+        "po_id": "PO-2026-00322",
+        "supplier_id": "SUP-ABC",
+        "warehouse_id": "WH-A",
+        "status": "CANCELLED",
+        "order_date": "2026-08-05",
+        "expected_delivery_date": "2026-08-14",
+        "actual_delivery_date": null,
+        "total_value": 22000.0,
+        "created_by": "Ravi Iyer",
+        "notes": "Duplicate"
+      },
+      {
+        "po_id": "PR-2026-00210",
+        "supplier_id": "SUP-FES",
+        "warehouse_id": "WH-B",
+        "status": "PENDING",
+        "order_date": "2026-08-26",
+        "expected_delivery_date": "2026-09-03",
+        "actual_delivery_date": null,
+        "total_value": 128000.0,
+        "created_by": "Alex Mehta",
+        "notes": "Sweets festival buy"
+      },
+      {
+        "po_id": "PR-2026-123614",
+        "supplier_id": "SUP-ABC",
+        "warehouse_id": "WH-A",
+        "status": "PENDING",
+        "order_date": "2026-08-28",
+        "expected_delivery_date": null,
+        "actual_delivery_date": null,
+        "total_value": 465600.0,
+        "created_by": "Alex Mehta",
+        "notes": "Festival demand ahead of Diwali"
+      },
+      {
+        "po_id": "PR-2026-142733",
+        "supplier_id": "SUP-ABC",
+        "warehouse_id": "WH-A",
+        "status": "PENDING",
+        "order_date": "2026-08-28",
+        "expected_delivery_date": null,
+        "actual_delivery_date": null,
+        "total_value": 492000.0,
+        "created_by": "Priya Shah",
+        "notes": "Festival demand ahead of Diwali"
+      },
+      {
+        "po_id": "PR-2026-142738",
+        "supplier_id": "SUP-ABC",
+        "warehouse_id": "WH-A",
+        "status": "PENDING",
+        "order_date": "2026-08-28",
+        "expected_delivery_date": null,
+        "actual_delivery_date": null,
+        "total_value": 492000.0,
+        "created_by": "Priya Shah",
+        "notes": "Festival demand ahead of Diwali"
+      }
+    ],
+    "suppliers": [
+      {
+        "supplier_id": "SUP-ABC",
+        "supplier_name": "ABC Supplier",
+        "contact": "1800-200-1122",
+        "location": "Nashik",
+        "reliability_score": 94,
+        "quality_score": 91,
+        "average_lead_time": 4,
+        "on_time_delivery_rate": 96,
+        "minimum_order_quantity": 200,
+        "payment_terms": "Net 30",
+        "unit_cost_index": 82,
+        "status": "ACTIVE"
+      },
+      {
+        "supplier_id": "SUP-BRI",
+        "supplier_name": "BrightLite Co.",
+        "contact": "1800-200-2211",
+        "location": "Surat",
+        "reliability_score": 88,
+        "quality_score": 96,
+        "average_lead_time": 6,
+        "on_time_delivery_rate": 91,
+        "minimum_order_quantity": 300,
+        "payment_terms": "Net 45",
+        "unit_cost_index": 91,
+        "status": "ACTIVE"
+      },
+      {
+        "supplier_id": "SUP-FES",
+        "supplier_name": "Festiva Traders",
+        "contact": "1800-200-3344",
+        "location": "Jaipur",
+        "reliability_score": 91,
+        "quality_score": 87,
+        "average_lead_time": 9,
+        "on_time_delivery_rate": 88,
+        "minimum_order_quantity": 150,
+        "payment_terms": "Net 15",
+        "unit_cost_index": 78,
+        "status": "ACTIVE"
+      },
+      {
+        "supplier_id": "SUP-NOR",
+        "supplier_name": "NorthPeak Goods",
+        "contact": "1800-200-4455",
+        "location": "Ludhiana",
+        "reliability_score": 86,
+        "quality_score": 90,
+        "average_lead_time": 7,
+        "on_time_delivery_rate": 89,
+        "minimum_order_quantity": 100,
+        "payment_terms": "Net 30",
+        "unit_cost_index": 84,
+        "status": "ACTIVE"
+      },
+      {
+        "supplier_id": "SUP-TEC",
+        "supplier_name": "TechNest India",
+        "contact": "1800-200-5566",
+        "location": "Bengaluru",
+        "reliability_score": 92,
+        "quality_score": 94,
+        "average_lead_time": 5,
+        "on_time_delivery_rate": 93,
+        "minimum_order_quantity": 50,
+        "payment_terms": "Net 30",
+        "unit_cost_index": 88,
+        "status": "ACTIVE"
+      },
+      {
+        "supplier_id": "SUP-HOM",
+        "supplier_name": "HomeGlow Pvt Ltd",
+        "contact": "1800-200-6677",
+        "location": "Ahmedabad",
+        "reliability_score": 90,
+        "quality_score": 88,
+        "average_lead_time": 8,
+        "on_time_delivery_rate": 90,
+        "minimum_order_quantity": 250,
+        "payment_terms": "Net 45",
+        "unit_cost_index": 80,
+        "status": "ACTIVE"
+      }
+    ],
+    "users": [
+      {
+        "user_id": "U-001",
+        "username": "alex",
+        "password": "warex123",
+        "full_name": "Alex Mehta",
+        "role": "WAREHOUSE_MANAGER",
+        "email": "alex@intellstock.ai"
+      },
+      {
+        "user_id": "U-002",
+        "username": "admin",
+        "password": "123",
+        "full_name": "IntellStock Administrator",
+        "role": "ADMIN",
+        "email": "admin@intellstock.ai"
+      },
+      {
+        "user_id": "U-003",
+        "username": "ravi",
+        "password": "proc123",
+        "full_name": "Ravi Iyer",
+        "role": "PROCUREMENT_MANAGER",
+        "email": "ravi@intellstock.ai"
+      },
+      {
+        "user_id": "U-004",
+        "username": "neha",
+        "password": "ops123",
+        "full_name": "Neha Kapoor",
+        "role": "OPERATOR",
+        "email": "neha@intellstock.ai"
+      },
+      {
+        "user_id": "U-005",
+        "username": "viewer",
+        "password": "view123",
+        "full_name": "Arun Das",
+        "role": "VIEWER",
+        "email": "arun@intellstock.ai"
+      }
+    ],
+    "warehouse_zones": [
+      {
+        "zone_id": "ZA1",
+        "warehouse_id": "WH-A",
+        "zone_name": "Zone A — Receiving",
+        "utilization": 62,
+        "inventory_value": 4200000.0,
+        "risk": "LOW",
+        "top_product": "Gift Boxes"
+      },
+      {
+        "zone_id": "ZA2",
+        "warehouse_id": "WH-A",
+        "zone_name": "Zone B — Ambient",
+        "utilization": 81,
+        "inventory_value": 6800000.0,
+        "risk": "MEDIUM",
+        "top_product": "LED Lights"
+      },
+      {
+        "zone_id": "ZA3",
+        "warehouse_id": "WH-A",
+        "zone_name": "Zone C — Fast Pick",
+        "utilization": 94,
+        "inventory_value": 8200000.0,
+        "risk": "HIGH",
+        "top_product": "LED Lights"
+      },
+      {
+        "zone_id": "ZA4",
+        "warehouse_id": "WH-A",
+        "zone_name": "Zone D — Bulk",
+        "utilization": 44,
+        "inventory_value": 2100000.0,
+        "risk": "LOW",
+        "top_product": "Pallets"
+      },
+      {
+        "zone_id": "ZA5",
+        "warehouse_id": "WH-A",
+        "zone_name": "Zone E — Value",
+        "utilization": 72,
+        "inventory_value": 3900000.0,
+        "risk": "MEDIUM",
+        "top_product": "Diyas"
+      },
+      {
+        "zone_id": "ZA6",
+        "warehouse_id": "WH-A",
+        "zone_name": "Zone F — Dispatch",
+        "utilization": 56,
+        "inventory_value": 1800000.0,
+        "risk": "LOW",
+        "top_product": "Keyboards"
+      },
+      {
+        "zone_id": "ZB1",
+        "warehouse_id": "WH-B",
+        "zone_name": "Zone A",
+        "utilization": 78,
+        "inventory_value": 5100000.0,
+        "risk": "MEDIUM",
+        "top_product": "Sweets Assortment"
+      },
+      {
+        "zone_id": "ZB2",
+        "warehouse_id": "WH-B",
+        "zone_name": "Zone B",
+        "utilization": 88,
+        "inventory_value": 6400000.0,
+        "risk": "HIGH",
+        "top_product": "Rangoli Colors"
+      },
+      {
+        "zone_id": "ZC1",
+        "warehouse_id": "WH-C",
+        "zone_name": "Zone A",
+        "utilization": 96,
+        "inventory_value": 9100000.0,
+        "risk": "CRITICAL",
+        "top_product": "Fairy Lights"
+      },
+      {
+        "zone_id": "ZC2",
+        "warehouse_id": "WH-C",
+        "zone_name": "Zone B",
+        "utilization": 91,
+        "inventory_value": 7400000.0,
+        "risk": "HIGH",
+        "top_product": "Candles"
+      },
+      {
+        "zone_id": "ZD1",
+        "warehouse_id": "WH-D",
+        "zone_name": "Zone A",
+        "utilization": 48,
+        "inventory_value": 2200000.0,
+        "risk": "LOW",
+        "top_product": "Winter Jackets"
+      }
+    ],
+    "warehouses": [
+      {
+        "warehouse_id": "WH-A",
+        "warehouse_name": "Warehouse A",
+        "location": "Mumbai — Bhiwandi",
+        "total_capacity": 120000,
+        "used_capacity": 90000,
+        "manager": "Alex Mehta",
+        "number_of_zones": 6,
+        "status": "ACTIVE"
+      },
+      {
+        "warehouse_id": "WH-B",
+        "warehouse_name": "Warehouse B",
+        "location": "Pune — Chakan",
+        "total_capacity": 900000,
+        "used_capacity": 67000,
+        "manager": "Sanjay Rao",
+        "number_of_zones": 5,
+        "status": "ACTIVE"
+      },
+      {
+        "warehouse_id": "WH-C",
+        "warehouse_name": "Warehouse C",
+        "location": "Delhi — NCR",
+        "total_capacity": 800000,
+        "used_capacity": 20000,
+        "manager": "Meera Nair",
+        "number_of_zones": 4,
+        "status": "ACTIVE"
+      },
+      {
+        "warehouse_id": "WH-D",
+        "warehouse_name": "Warehouse D",
+        "location": "Bengaluru — Whitefield",
+        "total_capacity": 700000,
+        "used_capacity": 5000,
+        "manager": "Kiran Patel",
+        "number_of_zones": 4,
+        "status": "ACTIVE"
+      }
+    ]
+  }
+}

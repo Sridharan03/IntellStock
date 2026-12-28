@@ -1,0 +1,4 @@
+# IntellStock uses a lightweight Python backend with requests for Copilot API calls.
+# Install requirements-optional.txt for enhanced analytics models.
+requests>=2.31
+qrcode>=7.4
