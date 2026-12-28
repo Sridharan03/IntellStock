@@ -1,4 +1,0 @@
-# Optional analytics models. IntellStock automatically falls back to built-in
-# calculations when these packages are unavailable.
-scikit-learn>=1.5
-xgboost>=2.1

@@ -127,6 +127,17 @@ function badge(level) {
   return `<span class="badge ${map[level] || "b-gray"}">${escapeHtml(level)}</span>`;
 }
 
+function clearSession() {
+  state.token = null;
+  state.user = null;
+  state.searchOpen = false;
+  state.notesOpen = false;
+  state.modal = null;
+  state.copilotOpen = false;
+  sessionStorage.removeItem("intellstock_token");
+  sessionStorage.removeItem("intellstock_user");
+}
+
 async function api(path, opts = {}) {
   const res = await fetch(path, {
     headers: { "Content-Type": "application/json", "X-Workspace-Token": state.token || "", ...(opts.headers || {}) },
@@ -140,8 +151,12 @@ async function api(path, opts = {}) {
     data = { detail: "Unable to read the server response." };
   }
   if (!res.ok) {
+    if (res.status === 401 && path !== "/api/auth/login") {
+      clearSession();
+    }
     const msg = typeof data.reply === "string" ? data.reply : (typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again.");
     const error = new Error(msg);
+    error.status = res.status;
     error.data = data;
     throw error;
   }
@@ -175,6 +190,17 @@ window.addEventListener("keydown", (e) => {
     state.searchOpen = false;
     state.notesOpen = false;
     state.modal = null;
+    render();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!e.target?.isConnected) return;
+  if (state.searchOpen && !e.target.closest(".search-wrap")) {
+    state.searchOpen = false;
+    render();
+  }
+  if (state.notesOpen && !e.target.closest(".notes-wrap")) {
+    state.notesOpen = false;
     render();
   }
 });
@@ -1226,6 +1252,17 @@ async function render() {
     else if (path === "/settings") inner = await pageSettings();
     else inner = `<div class="card error-box"><h3>Page not found</h3><p>Use the sidebar to return to the command center.</p></div>`;
   } catch (e) {
+    if (e.status === 401 || !state.token) {
+      clearSession();
+      appEl.innerHTML = loginView(e.message || "Please sign in again.");
+      bind();
+      renderInFlight = false;
+      if (renderQueued) {
+        renderQueued = false;
+        render();
+      }
+      return;
+    }
     inner = `<div class="card error-box"><h3>Something went wrong</h3><p>${escapeHtml(e.message)}</p><button class="btn btn-primary" id="retry">Retry</button></div>`;
   }
   if (version !== renderVersion) {
@@ -1483,12 +1520,15 @@ function bind() {
     toggleNav(opening);
   });
   document.getElementById("nav-scrim")?.addEventListener("click", () => toggleNav(false));
-  document.getElementById("open-search")?.addEventListener("click", () => {
-    state.searchOpen = true;
+  document.getElementById("open-search")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    state.searchOpen = !state.searchOpen;
+    state.notesOpen = false;
     render();
-    setTimeout(() => document.getElementById("global-search")?.focus(), 20);
+    if (state.searchOpen) setTimeout(() => document.getElementById("global-search")?.focus(), 20);
   });
-  document.getElementById("notes-btn")?.addEventListener("click", async () => {
+  document.getElementById("notes-btn")?.addEventListener("click", async (e) => {
+    e.stopPropagation();
     state.notesOpen = !state.notesOpen;
     await render();
     if (state.notesOpen) {
@@ -1817,6 +1857,12 @@ function bind() {
     event.preventDefault();
     try {
       const response = await fetch(link.getAttribute("href"), { headers: { "X-Workspace-Token": state.token || "" } });
+      if (response.status === 401) {
+        clearSession();
+        appEl.innerHTML = loginView("Please sign in again.");
+        bind();
+        return;
+      }
       if (!response.ok) throw new Error("Unable to export this report.");
       const blob = await response.blob();
       const objectUrl = URL.createObjectURL(blob);

@@ -1,1 +1,0 @@
-# IntellStock application package
