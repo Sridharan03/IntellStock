@@ -117,9 +117,9 @@ IntellStock uses multiple analytical techniques to support warehouse decision-ma
 | Isolation Forest | Detect unusual inventory movements. |
 | Gradient Boosting | Optional forecasting/analytics fallback as described in the project documentation. |
 | Rule-Based Risk Analysis | Calculate stockout probability, overstock levels, and reorder quantities. |
-| Groq LLM API | Power the conversational AI Copilot. |
+| Gemini API | Power the conversational AI Copilot. |
 
-**AI Copilot:** Uses the Groq API to generate answers using relevant information retrieved from the current warehouse workspace. It can also support proposed operational actions that require user confirmation.
+**AI Copilot:** Uses the Gemini API (`@google/genai` Interactions API) to generate answers using relevant information retrieved from the current warehouse workspace. It can also support proposed operational actions that require user confirmation.
 
 ---
 
@@ -141,7 +141,7 @@ IntellStock uses multiple analytical techniques to support warehouse decision-ma
 - XGBoost – Optional demand forecasting model.
 - K-Means – RFM-based clustering.
 - Isolation Forest – Anomaly detection.
-- Groq API – AI Copilot integration.
+- Gemini API – AI Copilot integration.
 
 ### Supporting Libraries
 - Requests – API communication.
@@ -172,7 +172,7 @@ flowchart TB
     L --> M[XGBoost / Scikit-learn / Fallback Models]
 
     H --> N[AI Copilot Service]
-    N --> O[Groq API]
+    N --> O[Gemini API]
 
     E --> P[Reports and Recommendations]
     P --> B
@@ -189,7 +189,7 @@ IntellStock/
 │   ├── db.py
 │   ├── logic.py
 │   ├── ai_engine.py
-│   ├── groq_copilot.py
+│   ├── geminiCopilot.js
 │   ├── dataset_import.py
 │   ├── seed.py
 │   ├── product_management.py
@@ -252,15 +252,16 @@ For optional machine learning packages:
 pip install -r requirements-optional.txt
 ```
 
-### 4. Configure the Groq API
+### 4. Configure the Gemini API
 
 Create a `.env` file in the project root and add:
 
 ```env
-GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-helium
 ```
 
-The API key is required for AI Copilot functionality. Never upload your actual `.env` file or API key to GitHub.
+The API key is required for AI Copilot functionality. `GEMINI_MODEL` is optional and defaults to `gemini-helium`. Never upload your actual `.env` file or API key to GitHub.
 
 ### 5. Run the Application
 
@@ -317,7 +318,7 @@ The bundled dataset can be used to explore the application's analytics and RFM f
 - The application uses SQLite for persistent application data.
 - CSV uploads are processed into a session-specific in-memory workspace. Imported workspace data should not be assumed to survive logout or server restart.
 - The application includes role-based access controls and audit logging.
-- Configure the Groq API key through backend environment variables.
+- Configure the Gemini API key through backend environment variables (`GEMINI_API_KEY`).
 - Do not expose secrets, API keys, or production credentials in GitHub.
 - Disable demo reset settings and configure HTTPS, secure credentials, and persistent backups before production use.
 

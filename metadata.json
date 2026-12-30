@@ -1,0 +1,7 @@
+{
+  "name": "IntellStock",
+  "description": "AI-powered smart warehouse management system with inventory analytics, demand forecasting, festival intelligence, RFM portfolio segmentation, and a Gemini-powered AI Copilot.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

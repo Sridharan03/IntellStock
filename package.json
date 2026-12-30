@@ -5,13 +5,22 @@
   "type": "module",
   "description": "IntellStock - AI-Powered Smart Warehouse Management System",
   "scripts": {
-    "dev": "node server.js",
-    "lint": "node --check server.js && node --check lib/store.js && node --check lib/csv.js && node --check lib/datasetImport.js && node --check lib/logic.js && node --check lib/aiEngine.js && node --check lib/productManagement.js && node --check lib/contextBuilder.js && node --check lib/groqCopilot.js",
-    "build": "node --check server.js && node --check lib/store.js && node --check lib/csv.js && node --check lib/datasetImport.js && node --check lib/logic.js && node --check lib/aiEngine.js && node --check lib/productManagement.js && node --check lib/contextBuilder.js && node --check lib/groqCopilot.js",
-    "start": "node server.js"
+    "dev": "tsx server.js",
+    "lint": "node --check server.js && node --check lib/store.js && node --check lib/csv.js && node --check lib/datasetImport.js && node --check lib/logic.js && node --check lib/aiEngine.js && node --check lib/productManagement.js && node --check lib/contextBuilder.js && node --check lib/geminiCopilot.js && node --check static/app.js",
+    "build": "node --check server.js && node --check lib/store.js && node --check lib/csv.js && node --check lib/datasetImport.js && node --check lib/logic.js && node --check lib/aiEngine.js && node --check lib/productManagement.js && node --check lib/contextBuilder.js && node --check lib/geminiCopilot.js && node --check static/app.js",
+    "start": "tsx server.js"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
-    "qrcode": "^1.5.4"
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.23.16"
   }
 }

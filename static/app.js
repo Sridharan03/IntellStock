@@ -56,8 +56,17 @@ const NAV = [
   },
 ];
 
+function _loadStoredUser() {
+  try {
+    return JSON.parse(sessionStorage.getItem("intellstock_user") || "null");
+  } catch {
+    sessionStorage.removeItem("intellstock_user");
+    return null;
+  }
+}
+
 const state = {
-  user: JSON.parse(sessionStorage.getItem("intellstock_user") || "null"),
+  user: _loadStoredUser(),
   token: sessionStorage.getItem("intellstock_token"),
   warehouse: "ALL",
   theme: localStorage.getItem("intellstock_theme") || "light",
@@ -134,6 +143,9 @@ function clearSession() {
   state.notesOpen = false;
   state.modal = null;
   state.copilotOpen = false;
+  state.copilotTyping = false;
+  state.pendingAction = null;
+  state.lastCopilotQuestion = null;
   sessionStorage.removeItem("intellstock_token");
   sessionStorage.removeItem("intellstock_user");
 }
@@ -268,7 +280,7 @@ function notesPanel() {
     </div>
     <div class="notes-list">
       <div class="note-item"><span class="badge b-critical">Priority</span><div><strong>Festival demand watch</strong><p>Review upcoming festival coverage in Festival Intelligence.</p></div></div>
-      <div class="note-item"><span class="badge b-info">AI</span><div><strong>INTELL-BOT connected</strong><p>Grounded answers from your warehouse dataset.</p></div></div>
+      <div class="note-item"><span class="badge b-info">AI</span><div><strong>INTELL-BOT ready</strong><p>Ask questions grounded in your warehouse database.</p></div></div>
       <div class="note-item"><span class="badge b-healthy">Data</span><div><strong>Workspace ready</strong><p>Inventory, warehouses, and forecasts are in sync.</p></div></div>
     </div>
   </div>`;
@@ -410,14 +422,19 @@ function formatMarkdown(text) {
   return html.join("");
 }
 
-function _renderMsg(m) {
+function _renderMsg(m, index) {
   const isUser = m.role === "user";
   const avatar = isUser
-    ? `<span class="msg-avatar user-avatar">${(state.user?.full_name || "U")[0].toUpperCase()}</span>`
+    ? `<span class="msg-avatar user-avatar">${escapeHtml((state.user?.full_name || "U")[0].toUpperCase())}</span>`
     : `<span class="msg-avatar bot-avatar">✦</span>`;
   const bubbleContent = isUser ? escapeHtml(m.text).replace(/\n/g, "<br>") : formatMarkdown(m.text);
-  const retry = m.retryable ? `<button class="btn btn-secondary btn-small" type="button" data-retry-copilot>Try again</button>` : "";
-  const bubble = `<div class="msg-bubble">${bubbleContent}${retry}</div>`;
+  const retryText = m.retryText || state.lastCopilotQuestion || "";
+  const canWaitCountdown = Boolean(m.retryAt && m.errorCode !== "quota_daily" && m.retryAt > Date.now());
+  const retrySecs = canWaitCountdown ? Math.max(1, Math.ceil((m.retryAt - Date.now()) / 1000)) : 0;
+  const retry = m.retryable && retryText
+    ? `<button class="btn btn-secondary btn-small" type="button" data-retry-copilot data-retry-index="${Number.isInteger(index) ? index : ""}" ${canWaitCountdown ? `data-retry-at="${m.retryAt}" disabled` : ""}>${canWaitCountdown ? `Try again in ${retrySecs}s` : "Try again"}</button>`
+    : "";
+  const bubble = `<div class="msg-bubble">${bubbleContent}${retry ? `<div class="mt">${retry}</div>` : ""}</div>`;
   const ts = m.ts ? `<span class="msg-ts">${_formatTime(m.ts)}</span>` : "";
   return `<div class="msg-row ${isUser ? "msg-user" : "msg-bot"}">${avatar}<div class="msg-content">${bubble}${ts}</div></div>`;
 }
@@ -448,9 +465,9 @@ function copilotPanel(mode = "float") {
   const welcome = hasHistory ? "" : `<div class="copilot-welcome">
     <div class="copilot-welcome-icon">✦</div>
     <h3>INTELL-BOT</h3>
-    <p>Powered by Groq · Ask me anything about your inventory, suppliers, warehouses, or forecasts.</p>
+    <p>Powered by Gemini · Ask me anything about your inventory, suppliers, warehouses, or forecasts.</p>
   </div>`;
-  const msgs = state.messages.map(_renderMsg).join("");
+  const msgs = state.messages.map((m, i) => _renderMsg(m, i)).join("");
   const typingHtml = state.copilotTyping ? _typingIndicator() : "";
   const pending = state.pendingAction
     ? `<div class="ai-confirm-card">
@@ -476,7 +493,7 @@ function copilotPanel(mode = "float") {
           <span class="copilot-header-dot"></span>
           <div class="copilot-titles">
             <strong>INTELL-BOT</strong>
-            <span class="copilot-powered">Groq · GPT-OSS 20B</span>
+            <span class="copilot-powered">Gemini · AI Warehouse Copilot</span>
           </div>
         </div>
         <div class="copilot-header-actions">
@@ -492,7 +509,7 @@ function copilotPanel(mode = "float") {
         ${pending}
       </div>
       <form class="copilot-input" id="copilot-form">
-        <input id="copilot-q" name="q" placeholder="Ask about inventory, suppliers, forecasts…" autocomplete="off" ${state.copilotTyping ? "disabled" : ""} />
+        <input id="copilot-q" name="q" maxlength="4000" placeholder="Ask about inventory, suppliers, forecasts…" autocomplete="off" ${state.copilotTyping ? "disabled" : ""} />
         <button class="btn btn-ai" type="submit" id="copilot-send" ${state.copilotTyping ? "disabled" : ""}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
@@ -605,7 +622,7 @@ async function pageDashboard() {
     return `
       <div class="page-head">
         <div>
-          <h1>${greeting()}, ${escapeHtml(state.user.full_name.split(" ")[0])}</h1>
+          <h1>${greeting()}, ${escapeHtml((state.user?.full_name || "User").split(" ")[0])}</h1>
           <p>Inventory Intelligence System</p>
         </div>
       </div>
@@ -652,7 +669,7 @@ async function pageDashboard() {
   return `
     <div class="page-head">
       <div>
-        <h1>${greeting()}, ${escapeHtml(state.user.full_name.split(" ")[0])}</h1>
+        <h1>${greeting()}, ${escapeHtml((state.user?.full_name || "User").split(" ")[0])}</h1>
         <p>Here's what needs your attention today.</p>
       </div>
     </div>
@@ -730,9 +747,11 @@ function stockModal(kind, items = []) {
   const title = kind === "in" ? "Stock In" : kind === "out" ? "Stock Out" : "Transfer stock";
   if (!items.length) return `<div class="modal-bg" id="modal"><div class="modal"><h2>${title}</h2><p>No inventory records are available for this action.</p><button class="btn btn-secondary" id="close-modal">Close</button></div></div>`;
   const itemOptions = items.map((item, index) => `<option value="${escapeAttr(item.product_id)}" data-warehouse-id="${escapeAttr(item.warehouse_id)}" data-warehouse-name="${escapeAttr(item.warehouse_name)}" ${index === 0 ? "selected" : ""}>${escapeHtml(item.product_name)} (${escapeHtml(item.sku)})</option>`).join("");
-  const warehouseOptions = [...new Map(items.map((item) => [item.warehouse_id, item.warehouse_name])).entries()]
-    .map(([id, name]) => `<option value="${escapeAttr(id)}">${escapeHtml(name)}</option>`).join("");
   const first = items[0];
+  const uniqueWarehouses = [...new Map(items.map((item) => [item.warehouse_id, item.warehouse_name])).entries()];
+  const defaultDest = uniqueWarehouses.find(([id]) => id !== first.warehouse_id)?.[0] || uniqueWarehouses[0]?.[0] || "";
+  const warehouseOptions = uniqueWarehouses
+    .map(([id, name]) => `<option value="${escapeAttr(id)}" ${id === defaultDest ? "selected" : ""}>${escapeHtml(name)}</option>`).join("");
   return `<div class="modal-bg" id="modal"><form class="modal" id="stock-form" data-kind="${kind}">
     <h2>${title}</h2>
     <p>Updates inventory, writes a transaction, and records an audit event.</p>
@@ -930,7 +949,11 @@ async function pagePO(id) {
       <div class="table-wrap"><table><thead><tr><th>Product</th><th>Qty</th><th>Unit cost</th><th>Total</th></tr></thead><tbody>
       ${p.items.map((i) => `<tr><td>${escapeHtml(i.product_name)}</td><td>${num(i.quantity)}</td><td>${money(i.unit_cost)}</td><td>${money(i.quantity * i.unit_cost)}</td></tr>`).join("")}
       </tbody></table></div>
-      <p>Total ${money(p.total_value)}</p><button class="btn btn-danger" data-po-delete="${escapeAttr(p.po_id)}">Delete purchase order</button>
+      <p>Total ${money(p.total_value)}</p>
+      <div class="actions">
+        ${!["RECEIVED", "CANCELLED"].includes(p.status) ? `<button class="btn btn-primary" data-po-receive="${escapeAttr(p.po_id)}">Record Goods Receipt</button>` : ""}
+        <button class="btn btn-danger" data-po-delete="${escapeAttr(p.po_id)}">Delete purchase order</button>
+      </div>
     </div>
     <div class="card ai-card"><div class="ai-label">✦ AI PROCUREMENT ANALYSIS</div>
       <p>Festival demand: HIGH</p>
@@ -1156,10 +1179,29 @@ async function pageUsers() {
 }
 
 async function pageSettings() {
-  const dataset = await api("/api/dataset/status");
-  return `<div class="page-head"><div><h1>Settings</h1><p>Workspace appearance, session, and data source.</p></div></div>
+  const isAdmin = state.user?.role === "ADMIN";
+  const [dataset, historyData, dbStatus] = await Promise.all([
+    api("/api/dataset/status"),
+    api("/api/dataset/history").catch(() => ({ items: [] })),
+    isAdmin ? api("/api/admin/db-status").catch(() => null) : Promise.resolve(null),
+  ]);
+  const historyRows = (historyData.items || []);
+  const historyHtml = historyRows.length
+    ? `<div class="card mb">
+        <h3>Dataset import history</h3>
+        <div class="table-wrap"><table><thead><tr><th>File</th><th>Mode</th><th>Status</th><th>Inserted</th><th>Updated</th><th>Skipped</th><th>Errors</th><th>When</th></tr></thead><tbody>
+        ${historyRows.map((h) => `<tr><td>${escapeHtml(h.file_name)}</td><td>${escapeHtml(h.import_mode)}</td><td>${badge(h.status === "SUCCESS" ? "ACTIVE" : "CRITICAL")}</td><td>${num(h.inserted_rows)}</td><td>${num(h.updated_rows)}</td><td>${num(h.skipped_rows)}</td><td>${num(h.error_count)}</td><td>${escapeHtml(String(h.created_at || "").replace("T", " "))}</td></tr>${(h.errors && h.errors.length) ? `<tr><td colspan="8" style="color:var(--danger);font-size:12px;">${h.errors.slice(0, 5).map((e) => escapeHtml(e.error_message)).join(" · ")}</td></tr>` : ""}`).join("")}
+        </tbody></table></div>
+      </div>`
+    : "";
+  const dbBadgeHtml = isAdmin && dbStatus
+    ? `<div class="field"><label>Database Status</label><p>${badge(dbStatus.status === "connected" ? "HEALTHY" : "CRITICAL")} ${escapeHtml(dbStatus.engine || "PostgreSQL")} · ${escapeHtml(dbStatus.status === "connected" ? "Connected" : "Unavailable")}</p></div>`
+    : "";
+  return `<div class="page-head"><div><h1>Settings</h1><p>Workspace appearance, session, and permanent PostgreSQL data source.</p></div></div>
     ${datasetUploadCard(dataset)}
+    ${historyHtml}
     <div class="card">
+      ${dbBadgeHtml}
       <div class="field"><label>Theme</label>
         <select id="theme-select"><option value="light">Light</option><option value="dark">Dark</option></select>
       </div>
@@ -1169,19 +1211,20 @@ async function pageSettings() {
 
 function datasetUploadCard(dataset) {
   const status = dataset.loaded
-    ? `${num(dataset.products)} products loaded${dataset.imported_at ? ` on ${escapeHtml(dataset.imported_at)}` : ""}.`
-    : "No dataset is loaded. Upload a CSV file to start the dashboard.";
+    ? `${num(dataset.products)} products saved in PostgreSQL${dataset.imported_at ? ` (last import ${escapeHtml(String(dataset.imported_at).replace("T", " "))})` : ""}.`
+    : "No dataset is loaded yet. Upload a CSV file to populate the shared PostgreSQL database.";
   return `<div class="card ai-card mb">
     <h3>Dataset import</h3>
     <p>${status}</p>
-    <p class="kpi-label">Required headers: sku, product_name, category, selling_price, current_stock, warehouse_name, supplier_name. Excel titles such as Product Name or Selling Price are accepted. Each SKU must appear once.</p>
+    <p class="kpi-label">Required headers: sku, product_name, category, selling_price, current_stock, warehouse_name, supplier_name. Excel titles such as Product Name or Selling Price are accepted. Re-importing updates matching SKUs safely without wiping existing data.</p>
     ${datasetDropzone({ loaded: dataset.loaded })}
   </div>`;
 }
 
 function datasetDropzone({ compact = false, loaded = false } = {}) {
   const canImport = ["ADMIN", "WAREHOUSE_MANAGER", "PROCUREMENT_MANAGER", "OPERATOR"].includes(state.user?.role);
-  const replacementNote = loaded ? "Processing a file replaces this browser's in-memory workspace." : "CSV files up to 10 MB; refresh clears processed data.";
+  const isAdmin = state.user?.role === "ADMIN";
+  const replacementNote = loaded ? "Saves permanently to PostgreSQL without erasing existing products." : "CSV files up to 10 MB; saved permanently in PostgreSQL.";
   if (!canImport) return `<section class="dataset-dropzone ${compact ? "dataset-dropzone-compact" : ""}" aria-label="Dataset access status"><div class="dataset-dropzone-copy"><strong>Dataset import is read-only for your role</strong><span>Ask an operational user to upload data for AI/ML analysis.</span></div></section>`;
   return `<section class="dataset-dropzone ${compact ? "dataset-dropzone-compact" : ""}" id="dataset-dropzone" aria-label="Upload CSV dataset">
     <input id="dataset-file" type="file" accept=".csv,text/csv" hidden />
@@ -1192,6 +1235,11 @@ function datasetDropzone({ compact = false, loaded = false } = {}) {
       <span class="dataset-file-name" id="dataset-file-name" aria-live="polite"></span>
     </div>
     <div class="dataset-dropzone-actions">
+      <select id="dataset-import-mode" aria-label="Import mode" class="wh-select">
+        <option value="upsert">Add &amp; update SKUs</option>
+        <option value="add_only">Add new SKUs only</option>
+        ${isAdmin ? `<option value="replace_all">Replace all (Admin)</option>` : ""}
+      </select>
       <button class="btn btn-primary" type="button" id="dataset-import" disabled>Process data</button>
     </div>
   </section>`;
@@ -1282,18 +1330,25 @@ async function render() {
   }
 }
 
-async function sendCopilot(text) {
-  if (state.copilotTyping) return;
+async function sendCopilot(text, { isRetry = false, retryIndex = null } = {}) {
+  const cleanText = String(text || "").trim();
+  if (!cleanText || state.copilotTyping) return;
   state.copilotTyping = true;
+
+  if (isRetry && Number.isInteger(retryIndex) && retryIndex >= 0 && retryIndex < state.messages.length && state.messages[retryIndex]?.error) {
+    state.messages.splice(retryIndex, 1);
+    _saveChatHistory(state.messages);
+  }
+
   const body = document.getElementById("copilot-body");
-  if (body) {
+  if (body && !isRetry) {
     const welcome = body.querySelector(".copilot-welcome");
     if (welcome) welcome.remove();
     const chips = body.querySelector(".chips");
     if (chips) chips.remove();
     const latest = state.messages[state.messages.length - 1];
     if (latest?.role === "user") {
-      body.insertAdjacentHTML("beforeend", _renderMsg(latest));
+      body.insertAdjacentHTML("beforeend", _renderMsg(latest, state.messages.length - 1));
     }
     body.insertAdjacentHTML("beforeend", _typingIndicator());
     const input = document.getElementById("copilot-q");
@@ -1304,36 +1359,72 @@ async function sendCopilot(text) {
     render();
   }
   _scrollCopilot();
-  const historyForApi = state.messages.slice(-12).map((m) => ({
+
+  const priorMessages = state.messages
+    .filter((m) => !m.error)
+    .slice(0, isRetry ? undefined : -1)
+    .slice(-12);
+  const historyForApi = priorMessages.map((m) => ({
     role: m.role === "user" ? "user" : "assistant",
     content: m.text,
   }));
+  // Remove trailing copy of the current prompt on retry so it isn't duplicated
+  if (historyForApi.length && historyForApi[historyForApi.length - 1].role === "user" && historyForApi[historyForApi.length - 1].content.trim() === cleanText) {
+    historyForApi.pop();
+  }
+
+  const buildBotError = (payload, fallbackMsg) => {
+    const retryAfterSec = Number(payload.retry_after_seconds);
+    const errorCode = payload.error_code || "";
+    const hasShortCountdown = Number.isFinite(retryAfterSec) && retryAfterSec > 0 && retryAfterSec <= 120 && errorCode !== "quota_daily";
+    return {
+      role: "bot",
+      text: payload.reply || fallbackMsg,
+      error: true,
+      errorCode,
+      retryable: Boolean(payload.retryable),
+      retryText: payload.retryable ? cleanText : null,
+      retryAt: hasShortCountdown ? Date.now() + retryAfterSec * 1000 : null,
+      ts: new Date().toISOString(),
+    };
+  };
+
   try {
     const data = await api("/api/ai/chat", {
       method: "POST",
-      body: JSON.stringify({ message: text, token: state.token, history: historyForApi }),
+      body: JSON.stringify({ message: cleanText, token: state.token, history: historyForApi }),
     });
     state.copilotTyping = false;
-    const reply = data.reply || data.error || "No response received.";
-    state.messages.push({ role: "bot", text: reply, retryable: Boolean(data.retryable), ts: new Date().toISOString() });
-    state.pendingAction = data.pending_action || null;
-    state.lastCopilotQuestion = data.error && data.retryable ? text : null;
+    if (data.error) {
+      state.messages.push(buildBotError(data, "No response received."));
+      state.lastCopilotQuestion = data.retryable ? cleanText : null;
+    } else {
+      const reply = data.reply || "No response received.";
+      state.messages.push({ role: "bot", text: reply, error: false, retryable: false, ts: new Date().toISOString() });
+      state.pendingAction = data.pending_action || null;
+      state.lastCopilotQuestion = null;
+    }
   } catch (e) {
     state.copilotTyping = false;
+    if (e.status === 401 || !state.token) {
+      clearSession();
+      appEl.innerHTML = loginView(e.message || "Please sign in again.");
+      bind();
+      return;
+    }
     const failure = e.data || {};
-    const friendly = failure.reply || "🌐 INTELL-BOT is temporarily unavailable. Please check your connection and try again.";
-    state.messages.push({ role: "bot", text: friendly, retryable: Boolean(failure.retryable), ts: new Date().toISOString() });
-    state.lastCopilotQuestion = failure.retryable ? text : null;
+    state.messages.push(
+      buildBotError(failure, e.message || "🌐 INTELL-BOT is temporarily unavailable. Please check your connection and try again.")
+    );
+    state.lastCopilotQuestion = failure.retryable ? cleanText : null;
   }
   _saveChatHistory(state.messages);
   const liveBody = document.getElementById("copilot-body");
   if (liveBody && !state.pendingAction) {
     document.getElementById("typing-row")?.remove();
-    liveBody.insertAdjacentHTML("beforeend", _renderMsg(state.messages[state.messages.length - 1]));
-    const retry = liveBody.lastElementChild?.querySelector("[data-retry-copilot]");
-    if (retry) retry.addEventListener("click", () => {
-      if (state.lastCopilotQuestion) sendCopilot(state.lastCopilotQuestion);
-    });
+    const newIndex = state.messages.length - 1;
+    liveBody.insertAdjacentHTML("beforeend", _renderMsg(state.messages[newIndex], newIndex));
+    _bindRetryButtons(liveBody.lastElementChild || liveBody);
     const input = document.getElementById("copilot-q");
     const button = document.getElementById("copilot-send");
     if (input) {
@@ -1345,6 +1436,43 @@ async function sendCopilot(text) {
     render();
   }
   _scrollCopilot();
+}
+
+function _bindRetryButtons(scope = document) {
+  scope.querySelectorAll("[data-retry-copilot]").forEach((button) => {
+    const startCountdown = () => {
+      const retryAt = Number(button.getAttribute("data-retry-at") || 0);
+      if (!retryAt || retryAt <= Date.now()) {
+        button.disabled = false;
+        button.textContent = "Try again";
+        button.removeAttribute("data-retry-at");
+        return;
+      }
+      const tick = () => {
+        if (!button.isConnected) return;
+        const left = Math.ceil((retryAt - Date.now()) / 1000);
+        if (left <= 0) {
+          button.disabled = false;
+          button.textContent = "Try again";
+          button.removeAttribute("data-retry-at");
+          return;
+        }
+        button.disabled = true;
+        button.textContent = `Try again in ${left}s`;
+        setTimeout(tick, 1000);
+      };
+      tick();
+    };
+    if (button.hasAttribute("data-retry-at")) startCountdown();
+    button.addEventListener("click", () => {
+      if (state.copilotTyping || button.disabled) return;
+      const idxAttr = button.getAttribute("data-retry-index");
+      const idx = idxAttr !== null && idxAttr !== "" ? Number(idxAttr) : null;
+      const msg = idx !== null && Number.isInteger(idx) ? state.messages[idx] : null;
+      const q = msg?.retryText || state.lastCopilotQuestion;
+      if (q) sendCopilot(q, { isRetry: true, retryIndex: idx });
+    });
+  });
 }
 
 function _scrollCopilot() {
@@ -1572,13 +1700,10 @@ function bind() {
     state.copilotOpen = false;
     render();
   });
-  document.querySelectorAll("[data-retry-copilot]").forEach((button) =>
-    button.addEventListener("click", () => {
-      if (state.lastCopilotQuestion) sendCopilot(state.lastCopilotQuestion);
-    })
-  );
+  _bindRetryButtons(document);
   document.getElementById("copilot-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (state.copilotTyping) return;
     const input = document.getElementById("copilot-q") || e.target.q;
     const q = (input?.value || "").trim();
     if (!q) return;
@@ -1589,14 +1714,17 @@ function bind() {
   });
   document.querySelectorAll("[data-prompt]").forEach((el) =>
     el.addEventListener("click", () => {
+      if (state.copilotTyping) return;
       state.copilotOpen = true;
       const q = el.getAttribute("data-prompt");
+      if (!q) return;
       state.messages.push({ role: "user", text: q, ts: new Date().toISOString() });
       _saveChatHistory(state.messages);
       sendCopilot(q);
     })
   );
   document.getElementById("confirm-act")?.addEventListener("click", async () => {
+    if (!state.pendingAction) return;
     try {
       const data = await api("/api/ai/action/confirm", {
         method: "POST",
@@ -1608,6 +1736,18 @@ function bind() {
       toast(data.message);
       render();
     } catch (e) {
+      if (e.status === 401 || !state.token) {
+        clearSession();
+        appEl.innerHTML = loginView(e.message || "Please sign in again.");
+        bind();
+        return;
+      }
+      if (e.status === 400 || e.status === 403 || e.status === 404) {
+        state.pendingAction = null;
+        state.messages.push({ role: "bot", text: `⚠️ ${e.message}`, error: true, ts: new Date().toISOString() });
+        _saveChatHistory(state.messages);
+        render();
+      }
       toast(e.message);
     }
   });
@@ -1616,6 +1756,7 @@ function bind() {
     render();
   });
   document.getElementById("create-pr")?.addEventListener("click", () => {
+    if (state.copilotTyping) return;
     state.copilotOpen = true;
     state.messages.push({ role: "user", text: "Create a purchase request", ts: new Date().toISOString() });
     _saveChatHistory(state.messages);
@@ -1655,15 +1796,48 @@ function bind() {
   document.querySelectorAll("[data-product-delete]").forEach((el) =>
     el.addEventListener("click", async (e) => {
       e.stopPropagation();
-      if (!confirm("Delete this product? This cannot be undone.")) return;
+      const pid = el.getAttribute("data-product-delete");
+      if (!confirm("Delete this product? Products with history will offer archiving instead.")) return;
       try {
-        const data = await api(`/api/products/${el.getAttribute("data-product-delete")}`, {
+        const data = await api(`/api/products/${pid}`, {
           method: "DELETE",
           body: JSON.stringify({ token: state.token }),
         });
         toast(data.message);
         if (location.pathname.startsWith("/products/")) navigate("/products");
         else render();
+      } catch (err) {
+        if (err.status === 409 && confirm(`${err.message}\n\nArchive this product now instead?`)) {
+          try {
+            const data = await api(`/api/products/${pid}?archive=true`, {
+              method: "DELETE",
+              body: JSON.stringify({ token: state.token }),
+            });
+            toast(data.message);
+            if (location.pathname.startsWith("/products/")) navigate("/products");
+            else render();
+            return;
+          } catch (archiveErr) {
+            toast(archiveErr.message);
+            return;
+          }
+        }
+        toast(err.message);
+      }
+    })
+  );
+  document.querySelectorAll("[data-po-receive]").forEach((el) =>
+    el.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const poId = el.getAttribute("data-po-receive");
+      if (!confirm(`Record goods receipt for ${poId}? This will increase warehouse inventory atomically.`)) return;
+      try {
+        const data = await api(`/api/purchase-orders/${encodeURIComponent(poId)}/receive`, {
+          method: "POST",
+          body: JSON.stringify({ notes: "Received via Procurement UI" }),
+        });
+        toast(data.message);
+        render();
       } catch (err) {
         toast(err.message);
       }
@@ -1811,16 +1985,20 @@ function bind() {
     }));
     dropzone.addEventListener("drop", (event) => selectDatasetFile(event.dataTransfer?.files?.[0]));
   }
-  const importCsvText = async (csvText) => {
+  const importCsvText = async (csvText, fileName = "dataset.csv") => {
     if (!datasetImport) return;
+    const importMode = document.getElementById("dataset-import-mode")?.value || "upsert";
+    if (importMode === "replace_all" && !confirm("Replace ALL existing business records in PostgreSQL with this CSV? This action cannot be undone.")) {
+      return;
+    }
     datasetImport.disabled = true;
     datasetImport.textContent = "Processing…";
     try {
       const result = await api("/api/dataset/import", {
         method: "POST",
-        body: JSON.stringify({ token: state.token, csv_text: csvText }),
+        body: JSON.stringify({ token: state.token, csv_text: csvText, file_name: fileName, import_mode: importMode }),
       });
-      toast(`${result.dataset.products} products processed in memory.`);
+      toast(result.message || `${result.dataset.products} products saved to PostgreSQL.`);
       navigate("/dashboard");
     } catch (error) {
       datasetImport.disabled = false;
@@ -1831,7 +2009,7 @@ function bind() {
   datasetImport?.addEventListener("click", async () => {
     const file = selectedDatasetFile || datasetFileInput?.files?.[0];
     if (!file) return toast("Choose a CSV file first.");
-    await importCsvText(await file.text());
+    await importCsvText(await file.text(), file.name);
   });
   document.getElementById("stock-product")?.addEventListener("change", (event) => {
     const selected = event.target.selectedOptions[0];
@@ -1847,8 +2025,8 @@ function bind() {
     try {
       await api("/api/auth/logout", { method: "POST", body: JSON.stringify({ token: state.token }) });
     } catch {}
-    state.token = null;
-    state.user = null;
+    clearSession();
+    state.messages = [];
     sessionStorage.clear();
     navigate("/login");
   });
