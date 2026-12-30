@@ -8,7 +8,7 @@ It combines inventory management, PostgreSQL-based data storage, predictive anal
 
 ## 🌐 Live Demo
 
-**Live Application:** [IntellStock – AI-Powered Smart Warehouse Management System](YOUR_PUBLISHED_APP_URL)
+**Live Application:** [IntellStock – AI-Powered Smart Warehouse Management System](https://intellstock-1.ai.studio)
 
 Explore the live application to experience inventory management, warehouse analytics, demand forecasting, festival intelligence, risk detection, and the Gemini-powered INTELL-BOT.
 ---
